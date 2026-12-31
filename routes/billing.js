@@ -1,0 +1,12 @@
+import express from 'express';
+import { protect, authorize } from '../middleware/auth.js';
+import { getCurrentBilling, createRazorpayOrder, verifyPayment, getBillingHistory, getAdminBillingHistory, getPaymentStatus, markPaidOffline } from '../controllers/billingController.js';
+const router = express.Router();
+router.get('/current', protect, getCurrentBilling);
+router.post('/create-order', protect, createRazorpayOrder);
+router.post('/verify-payment', protect, verifyPayment);
+router.get('/history', protect, getBillingHistory);
+router.get('/admin/history/:userId', protect, authorize('admin'), getAdminBillingHistory);
+router.get('/admin/payment-status', protect, authorize('admin'), getPaymentStatus);
+router.post('/admin/mark-paid-offline', protect, authorize('admin'), markPaidOffline);
+export default router;

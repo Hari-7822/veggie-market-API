@@ -1,0 +1,10 @@
+import express from 'express';
+import { protect, authorize } from '../middleware/auth.js';
+import { getAllInventory, getInventoryByVegetable, upsertInventory, updateInventory, getLowStock } from '../controllers/inventoryController.js';
+const router = express.Router();
+router.get('/', getAllInventory);
+router.get('/alerts/low-stock', protect, authorize('admin'), getLowStock);
+router.get('/:vegetableId', getInventoryByVegetable);
+router.post('/', protect, authorize('admin'), upsertInventory);
+router.put('/:vegetableId', protect, authorize('admin'), updateInventory);
+export default router;

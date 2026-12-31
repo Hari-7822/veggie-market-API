@@ -1,0 +1,22 @@
+#App desc
+Dimdot is a vegetable delivery platform that sends automated WhatsApp notifications to customers for the following use cases:
+
+1. Welcome message — sent when a new customer registers and adds their phone number to their profile.
+
+2. Order confirmation — sent immediately after a customer places an order,including order ID, items, total amount, delivery address and estimated delivery time.
+
+3.Order status updates — sent when the status of a customer's order changes(e.g. out for delivery, delivered).
+
+All messages are transactional and triggered by customer actions on the Dimdot platform.
+
+#note to reviewers
+This is a server-to-server application. We use a System User Token to access the WhatsApp Business API — there is no frontend Meta OAuth login flow visible in the screencast. The whatsapp_business_messaging permission is granted directly to the System User in Meta Business Manager.
+
+Our screencast demonstrates:
+1. The System User with whatsapp_business_messaging permission assigned in Meta Business Manager.
+2. A new customer registering on dimdot.com and receiving a WhatsApp welcome message on their phone.
+3. A customer placing an order and receiving a WhatsApp order confirmation.
+4. A customer replying to the WhatsApp message and the inbound message appearing in our system via webhook.
+
+All templates used (welcome_v2, order_confirmed_v2) are approved in Meta 
+Business Manager under our WhatsApp Business Account.

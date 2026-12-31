@@ -1,0 +1,84 @@
+# KYC Routes
+GET     /kyc/status
+POST    /kyc/digilocker/initiate
+GET     /kyc/digilocker/callback
+GET     /kyc/digilocker/status/:requestId
+POST    /kyc/digilocker/fetch/:requestId
+POST    /kyc/digilocker/revoke/:requestId
+GET     /kyc/queue
+PATCH   /kyc/:partnerId/review
+
+
+# Maps Routes
+GET     /maps/geocode
+GET     /maps/reverse-geocode
+GET     /maps/autocomplete
+GET     /maps/place-details
+
+
+# Notification Routes
+GET     /notifications/
+POST    /notifications/read
+POST    /notifications/read-all
+DELETE  /notifications/:id
+
+
+# Partner Routes
+GET     /partner/profile
+PUT     /partner/profile
+POST    /partner/upload-profile-photo
+POST    /partner/upload-documents
+GET     /partner/documents
+DELETE  /partner/documents/:id
+
+GET     /partner/vehicle
+POST    /partner/vehicle
+PUT     /partner/vehicle
+DELETE  /partner/vehicle
+
+POST    /partner/go-online
+POST    /partner/go-offline
+GET     /partner/status
+
+
+# Payment Routes
+POST    /payment/webhook
+
+GET     /payment/wallet/balance
+GET     /payment/wallet/transactions
+POST    /payment/wallet/add-bank
+GET     /payment/wallet/bank-details
+
+POST    /payment/payouts/request
+GET     /payment/payouts
+GET     /payment/payouts/:id
+POST    /payment/payouts/:id/cancel
+
+GET     /payment/earnings/today
+GET     /payment/earnings/weekly
+GET     /payment/earnings/monthly
+GET     /payment/earnings/history
+GET     /payment/earnings/:orderId
+
+GET     /payment/admin/payouts
+POST    /payment/admin/credit
+POST    /payment/admin/debit
+
+
+# Auth Routes (Partner Auth)
+POST    /auth/signup
+POST    /auth/login
+POST    /auth/logout
+GET     /auth/me
+
+GET     /auth/google
+GET     /auth/google/callback
+GET     /auth/google/failure
+
+
+# Delivery Routes
+POST    /delivery/orders
+GET     /delivery/orders
+GET     /delivery/orders/:id
+PATCH   /delivery/orders/:id/accept
+PATCH   /delivery/orders/:id/status

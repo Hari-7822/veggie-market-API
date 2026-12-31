@@ -1,0 +1,14 @@
+import express from 'express';
+import { protect, authorize } from '../middleware/auth.js';
+import { getOrders, getOrderById, createOrder, updateOrderStatus, cancelOrder, getDailyRequirements, getUpcomingDeliveries } from '../controllers/orderController.js';
+import { requireActiveSubscription } from '../middleware/subscription.js';
+import { requireActiveMembership } from '../middleware/checkMembership.js';
+const router = express.Router();
+router.get('/', protect, getOrders);
+router.get('/admin/daily-requirements', protect, authorize('admin'), getDailyRequirements);
+router.get('/admin/upcoming-deliveries', protect, authorize('admin'), getUpcomingDeliveries);
+router.get('/:id', protect, getOrderById);
+router.post('/', protect, requireActiveSubscription, requireActiveMembership, createOrder);
+router.put('/:id/status', protect, authorize('admin'), updateOrderStatus);
+router.delete('/:id', protect, cancelOrder);
+export default router;
